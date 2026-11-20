@@ -22,7 +22,7 @@ public class copmovement : MonoBehaviour
 
     private float[] leftEdge;
     private float[] rightEdge;
-    private float padding = 20f;
+    private float padding = 40f;
 
     private Vector2 direction = new Vector2(0, 0);
     private int randomDirection;

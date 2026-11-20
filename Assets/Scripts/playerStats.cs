@@ -49,8 +49,8 @@ public class playerStats : MonoBehaviour
     {
         playerStamina = 100f;
 
-        hitStaminaCost = 10f;
-        blockStaminaCost = 5f;
+        hitStaminaCost = 5f;
+        blockStaminaCost = 10f;
 
         staminaRefillCost = 5f;
 
@@ -69,6 +69,11 @@ public class playerStats : MonoBehaviour
             rb.linearVelocity = Vector2.zero;
             StartCoroutine(RefillCooldownTimer());
 
+        }
+        //limits stamina to max
+        if (playerStamina >= 100f)
+        {
+            playerStamina = 100f;
         }
         
 
