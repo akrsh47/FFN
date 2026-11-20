@@ -83,9 +83,11 @@ public class GameManager : MonoBehaviour
 
         halfHeight = Camera.main.orthographicSize * Camera.main.aspect;
 
-        camLeftEdge = Camera.main.transform.position.x - halfHeight;
-        camRightEdge = Camera.main.transform.position.x + halfHeight;
+        //camLeftEdge = Camera.main.transform.position.x - halfHeight;
+        //camRightEdge = Camera.main.transform.position.x + halfHeight;
 
+        camLeftEdge = Camera.main.ViewportToWorldPoint(new Vector3(0f, 0f, 10f)).x;
+        camRightEdge = Camera.main.ViewportToWorldPoint(new Vector3(1f, 0f, 10f)).x;
 
         secondCamPos = new Vector3(camRightEdge * 2 + padding, Camera.main.transform.position.y, Camera.main.transform.position.z);
         thirdCamPos = new Vector3(secondCamPos.x * 2 + padding, Camera.main.transform.position.y, Camera.main.transform.position.z);
@@ -193,9 +195,12 @@ public class GameManager : MonoBehaviour
 
         if (gameRound == 3)
         {
+            
 
             if (playerStats.player1Health <= 0)
             {
+                pm1.enabled = false;
+                pm2.enabled = false;
                 float trophyChildCount = 0;
                 trophyChildCount = trophyParent2.transform.childCount;
                 Instantiate(trophy, new Vector3(trophyParent2.transform.position.x + 20 * trophyChildCount, trophyParent2.transform.position.y, trophyParent2.transform.position.z), Quaternion.identity, trophyParent2.transform);
@@ -207,6 +212,8 @@ public class GameManager : MonoBehaviour
             }
             if (playerStats.player2Health <= 0)
             {
+                pm1.enabled = false;
+                pm2.enabled = false;
                 float trophyChildCount = 0;
                 trophyChildCount = trophyParent1.transform.childCount;
                 Instantiate(trophy, new Vector3(trophyParent1.transform.position.x + 20 * trophyChildCount, trophyParent1.transform.position.y, trophyParent1.transform.position.z), Quaternion.identity, trophyParent1.transform);
@@ -243,6 +250,7 @@ public class GameManager : MonoBehaviour
             building.pauseGarbage = true;
             StartCoroutine(MoveCamera(camMoveSpeed, Camera.main.transform.position, currentCamPos));
             pauseButton.SetActive(false);
+            return;
 
 
         }
@@ -269,6 +277,7 @@ public class GameManager : MonoBehaviour
             building.pauseGarbage = true;
             StartCoroutine(MoveCamera(camMoveSpeed, Camera.main.transform.position, currentCamPos));
             pauseButton.SetActive(false);
+            return;
 
         }
 
