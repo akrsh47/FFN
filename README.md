@@ -4,7 +4,7 @@ A retro-inspired 2D local multiplayer fighting game built with Unity.
 
 ## Game Overview
 
-**Fight For Nothing** is a small-scale arcade fighting game inspired by classic fighting games. Players battle opposing teams, using attacks, blocks while avoiding environmental hurdles.
+**Fight For Nothing** is a small-scale arcade fighting game inspired by classic fighting games. Players battle against other, using attacks, blocks while avoiding environmental hurdles.
 
 The game focuses on simple controls, quick matches, and nostalgic arcade-style gameplay.
 
@@ -12,7 +12,7 @@ The game focuses on simple controls, quick matches, and nostalgic arcade-style g
 
 **Available on itch.io:**
 
-https://studio-32x.itch.io/fight-for-nothing
+https://deewillsden.itch.io/fight-for-nothing
 
 - 🌐 **Play in Browser**
 - 🖥️  **Play in Windows**
